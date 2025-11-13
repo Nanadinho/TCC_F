@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GeoMaps · Plataforma Educativa</title>
+  <link href="css_5.0/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Segoe UI', sans-serif;
+      scroll-behavior: smooth;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    .navbar-brand {
+      font-weight: bold;
+      font-size: 1.4rem;
+    }
+
+    /* Hero */
+    header {
+      position: relative;
+      height: 70vh;
+      min-height: 400px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    header video {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      top:0; left:0; width:100%; height:100%;
+      background: rgba(0,0,0,0.4);
+      z-index: 0;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      font-weight: bold;
+      text-shadow: 2px 2px 12px rgba(0,0,0,0.7);
+      z-index: 1;
+      animation: fadeInDown 1.5s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeInDown {
+      from { transform: translateY(-30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Conteúdo */
+    main.container {
+      padding-top: 50px;
+      padding-bottom: 80px;
+      flex: 1; /* Faz o main ocupar o espaço restante */
+    }
+
+    .info-card {
+      padding: 2rem;
+      background-color: rgba(255,255,255,0.95);
+      border-radius: 1rem;
+      box-shadow: 0 0.6rem 1.5rem rgba(0,0,0,0.1);
+      text-align: justify;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transform: translateY(40px);
+      opacity: 0;
+      transition: all 0.8s ease;
+    }
+
+    .info-card h2 {
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #0d6efd;
+      text-align: center;
+    }
+
+    /* Ícones de destaque */
+    .features i {
+      font-size: 2rem;
+      color: #0d6efd;
+      margin-bottom: 10px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: #0d47a1;
+      color: white;
+    }
+
+    @media (max-width: 768px) {
+      header h1 { font-size: 2.2rem; }
+      .info-card { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container-fluid">
+    <img src="GeoMaps.png" alt="Logo" width="50" height="50" class="me-2">
+    <a class="navbar-brand" href="#">GeoMaps</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-4">
+        <li class="nav-item"><a class="nav-link active" href="#">HOME</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">MAPA</a></li>
+        <li class="nav-item"><a class="nav-link" href="quiz.php">QUIZ</a></li>
+        <li class="nav-item"><a class="nav-link" href="sobre.html">SOBRE</a></li>
+      </ul>
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="dropdown01" data-bs-toggle="dropdown" aria-expanded="false">ENTRAR</a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdown01">
+            <li><a class="dropdown-item" href="login.php">Fazer Login</a></li>
+            <li><a class="dropdown-item" href="cadastro.php">Cadastrar-se como Professor</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header>
+  <video autoplay muted loop playsinline>
+    <source src="nasa.mp4" type="video/mp4">
+    Seu navegador não suporta vídeo.
+  </video>
+  <h1>GeoMaps</h1>
+</header>
+
+<!-- Conteúdo -->
+<main class="container">
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="info-card">
+        <h2><i class="fas fa-bullseye"></i> Objetivo</h2>
+        <p>O GeoMaps é uma plataforma web interativa desenvolvida para tornar o estudo da geografia e geopolítica mais envolvente e acessível. Por meio de mapas digitais, quizzes e recursos educativos, os usuários podem explorar regiões, países e cidades, compreendendo aspectos culturais, históricos e políticos de forma dinâmica.</p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="info-card">
+        <h2><i class="fas fa-lightbulb"></i> Como Foi Pensado</h2>
+        <p>O GeoMaps combina interatividade, design moderno e recursos visuais atraentes, oferecendo aos usuários uma experiência de aprendizado dinâmica, intuitiva e prazerosa. Layout responsivo e navbar fixa tornam a navegação rápida e intuitiva, enquanto containers com leve transparência equilibram estética e legibilidade.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 mt-4 features text-center">
+    <div class="col-md-4">
+      <div class="info-card">
+        <i class="fas fa-map-marked-alt"></i>
+        <h2>Mapas Interativos</h2>
+        <p>Explore regiões e países com mapas digitais ricos em informações e recursos visuais.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="info-card">
+        <i class="fas fa-question-circle"></i>
+        <h2>Quizzes</h2>
+        <p>Teste seus conhecimentos e aprenda de forma divertida e interativa com nossos quizzes.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="info-card">
+        <i class="fas fa-graduation-cap"></i>
+        <h2>Aprendizado Ativo</h2>
+        <p>Incentiva a curiosidade e compreensão profunda de temas geográficos e geopolíticos.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 GeoMaps — Aprender geografia nunca foi tão interativo.</p>
+</footer>
+
+<script src="js_5.0/bootstrap.bundle.min.js"></script>
+<script>
+  // Efeito de animação dos cards ao rolar
+  const cards = document.querySelectorAll('.info-card');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.style.opacity = 1;
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.2 });
+
+  cards.forEach(card => observer.observe(card));
+</script>
+</body>
+</html>
